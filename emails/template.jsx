@@ -1,4 +1,4 @@
-import {
+ import {
   Body,
   Container,
   Head,
@@ -10,11 +10,29 @@ import {
 } from "@react-email/components";
 
 export default function EmailTemplate({
-  userName = "",
+  userName = "Abhishek Biranje",
   type = "monthly-report",
-  data = {
-     
-  },
+  data = {stats: {
+    totalIncome: 17000,
+    totalExpenses: 12059,
+
+    byCategory: {
+      Travel: 600,
+      Food: 500,
+      Business: 5000,
+      Bills: 1804,
+      Education: 1500,
+      Personal: 2500,
+      "Other-Expense": 925,
+    },},
+  insights: [
+    "Your biggest expense category this month is Business (₹5,000).",
+    "Recurring utility/bill payments make up 15% of your expenses.",
+    "You spent ₹600 on travel — consider setting a monthly travel limit.",
+    "Personal withdrawals (₹2,500) significantly impacted your net savings.",
+    "Your monthly net balance is positive this time. Good job!",
+    "Try reducing Bills category next month by reviewing utility usage.",
+  ],},
 }) {
   if (type === "monthly-report") {
     return (
@@ -27,7 +45,7 @@ export default function EmailTemplate({
 
             <Text style={styles.text}>Hello {userName},</Text>
             <Text style={styles.text}>
-              You’ve used {Number(data?.percentageUsed || 0).toFixed(1)}% of
+              You’ve used {Number(data?.percentageUsed || 0).toFixed(1)}% 100 %of
               your monthly budget.
             </Text>
 
@@ -36,19 +54,19 @@ export default function EmailTemplate({
               <div style={styles.stat}>
                 <Text style={styles.text}>Total Income</Text>
                 <Text style={styles.heading}>
-                  ${data?.stats?.totalIncome ?? 0}
+                  ₹{data?.stats?.totalIncome ?? 0}
                 </Text>
               </div>
               <div style={styles.stat}>
                 <Text style={styles.text}>Total Expenses</Text>
                 <Text style={styles.heading}>
-                  ${data?.stats?.totalExpenses ?? 0}
+                  ₹{data?.stats?.totalExpenses ?? 0}
                 </Text>
               </div>
               <div style={styles.stat}>
                 <Text style={styles.text}>Net</Text>
                 <Text style={styles.heading}>
-                  $
+                  ₹
                   {(data?.stats?.totalIncome ?? 0) -
                     (data?.stats?.totalExpenses ?? 0)}
                 </Text>
@@ -63,7 +81,7 @@ export default function EmailTemplate({
                   ([category, amount]) => (
                     <div key={category} style={styles.row}>
                       <Text style={styles.text}>{category}</Text>
-                      <Text style={styles.text}>${amount}</Text>
+                      <Text style={styles.text}>₹{amount}</Text>
                     </div>
                   )
                 )}
@@ -83,7 +101,7 @@ export default function EmailTemplate({
             )}
 
             <Text style={styles.footer}>
-              Thank you for choosing FinOrganize your reliable partner in
+              Thank you for choosing FinOrganize, your reliable partner in
               building lasting financial health.
             </Text>
           </Container>
@@ -108,18 +126,18 @@ export default function EmailTemplate({
             <Section style={styles.statsContainer}>
               <div style={styles.stat}>
                 <Text style={styles.text}>Budget Amount</Text>
-                <Text style={styles.heading}>${data?.budgetAmount ?? 0}</Text>
+                <Text style={styles.heading}>₹{data?.budgetAmount ?? 0}</Text>
               </div>
               <div style={styles.stat}>
                 <Text style={styles.text}>Spent So Far</Text>
                 <Text style={styles.heading}>
-                  ${data?.stats?.totalExpenses ?? 0}
+                  ₹{data?.stats?.totalExpenses ?? 0}
                 </Text>
               </div>
               <div style={styles.stat}>
                 <Text style={styles.text}>Remaining</Text>
                 <Text style={styles.heading}>
-                  $
+                  ₹
                   {(data?.budgetAmount ?? 0) -
                     (data?.stats?.totalExpenses ?? 0)}
                 </Text>

@@ -54,7 +54,7 @@ export const DashboardReport = ({ stats, suspiciousTransactions, generatedAt }) 
           <View style={styles.statBox}>
             <Text style={styles.statLabel}>Total Volume</Text>
             <Text style={styles.statValue}>
-              ${(stats?.totalVolume || 0).toLocaleString()}
+               ₹{(stats?.totalVolume || 0).toLocaleString()}
             </Text>
           </View>
           <View style={styles.statBox}>

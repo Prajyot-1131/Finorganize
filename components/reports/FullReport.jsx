@@ -178,13 +178,13 @@ export const FullReport = ({
                 { color: summary.currentBalance >= 0 ? "green" : "red" },
               ]}
             >
-              ${summary.currentBalance.toFixed(2)}
+              ₹{summary.currentBalance.toFixed(2)}
             </Text>
           </View>
           <View style={styles.summaryBox}>
             <Text style={styles.summaryLabel}>Monthly Budget</Text>
             <Text style={styles.summaryValue}>
-              ${summary.budgetAmount.toFixed(2)}
+              ₹{summary.budgetAmount.toFixed(2)}
             </Text>
           </View>
           <View style={styles.summaryBox}>
@@ -195,7 +195,7 @@ export const FullReport = ({
                 { color: summary.netFlow >= 0 ? "green" : "red" },
               ]}
             >
-              ${summary.netFlow.toFixed(2)}
+              ₹{summary.netFlow.toFixed(2)}
             </Text>
           </View>
         </View>
@@ -242,7 +242,7 @@ export const FullReport = ({
                     { color: tx.type === "EXPENSE" ? "red" : "green" },
                   ]}
                 >
-                  {tx.type === "EXPENSE" ? "-" : "+"}$
+                  {tx.type === "EXPENSE" ? "-" : "+"}₹
                   {tx.amount.toFixed(2)}
                 </Text>
               </View>
