@@ -69,7 +69,7 @@ export default function AdminStats({ stats, accountsByType }) {
                   contentStyle={{ borderRadius: "8px" }}
                 />
                 <Legend />
-                <Bar dataKey="transactions" fill="#8884d8" name="Volume ($)" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="transactions" fill="#8884d8" name="Volume (₹)" radius={[4, 4, 0, 0]} />
                 {/* You can add a second bar for users if you scale the Y-axis or use a composed chart */}
               </BarChart>
             </ResponsiveContainer>

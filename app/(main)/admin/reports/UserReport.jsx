@@ -1,50 +1,232 @@
 import React from "react";
 import { Page, Text, View, Document, StyleSheet } from "@react-pdf/renderer";
 
+// Define styles
 const styles = StyleSheet.create({
-  page: { padding: 30, fontFamily: "Helvetica" },
-  header: { marginBottom: 20, textAlign: 'center' },
-  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 10 },
-  subtitle: { fontSize: 12, color: '#666', marginBottom: 5 },
-  table: { display: "table", width: "auto", borderStyle: "solid", borderWidth: 1, borderColor: "#eee" },
-  tableRow: { margin: "auto", flexDirection: "row" },
-  tableHeader: { backgroundColor: "#f4f4f4", fontWeight: 'bold' },
-  tableCol: { borderStyle: "solid", borderWidth: 1, borderColor: "#eee", padding: 5 },
-  tableCell: { margin: "auto", marginTop: 5, fontSize: 10 },
-  colName: { width: "30%" },
-  colJoined: { width: "20%" },
-  colStats: { width: "25%" },
-  colBalance: { width: "25%" },
+  page: { 
+    padding: 30, 
+    fontFamily: "Helvetica",
+    fontSize: 10,
+    color: "#333",
+    backgroundColor: '#ffffff'
+  },
+  header: { 
+    marginBottom: 20, 
+    borderBottom: '2px solid #2563eb',
+    paddingBottom: 15,
+    alignItems: 'center',
+    justifyContent: 'center'
+  },
+  platformTitle: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#1e3a8a',
+    marginBottom: 5,
+    textTransform: 'uppercase',
+    textAlign: 'center',
+    letterSpacing: 2
+  },
+  title: { 
+    fontSize: 14, 
+    fontWeight: 'bold', 
+    color: '#4b5563',
+    marginBottom: 8,
+    textTransform: 'uppercase',
+    textAlign: 'center'
+  },
+  adminInfo: { 
+    fontSize: 10, 
+    color: '#6b7280', 
+    marginTop: 4,
+    textAlign: 'center',
+    width: '100%'
+  },
+  subtitle: { 
+    fontSize: 9, 
+    color: '#9ca3af',
+    marginTop: 4,
+    textAlign: 'center',
+    width: '100%'
+  },
+  // Table Styles
+  table: { 
+    display: "table", 
+    width: "100%", 
+    borderStyle: "solid", 
+    borderWidth: 1, 
+    borderColor: "#e5e7eb",
+    marginTop: 20,
+    borderRadius: 4
+  },
+  tableRow: { 
+    margin: "auto", 
+    flexDirection: "row",
+    minHeight: 35, 
+    alignItems: 'center',
+    borderBottomWidth: 1,
+    borderBottomColor: '#f3f4f6'
+  },
+  tableRowEven: {
+    backgroundColor: "#f9fafb" 
+  },
+  tableHeader: { 
+    backgroundColor: "#f3f4f6", 
+    height: 40,
+    borderBottomWidth: 1,
+    borderBottomColor: '#d1d5db'
+  },
+  
+  // Column Widths Adjusted here
+  colName: { 
+      width: "30%", 
+      borderRightWidth: 1, 
+      borderColor: '#eee', 
+      padding: 5, 
+      justifyContent: 'center' 
+  },
+  colJoined: { 
+      width: "15%", 
+      borderRightWidth: 1, 
+      borderColor: '#eee', 
+      padding: 5, 
+      justifyContent: 'center' 
+  },
+  colStats: { 
+      width: "20%", 
+      borderRightWidth: 1, 
+      borderColor: '#eee', 
+      padding: 5, 
+      justifyContent: 'center' 
+  },
+  colBalance: { 
+      width: "35%", 
+      padding: 5,
+      justifyContent: 'center' 
+  },
+
+  headerText: {
+    fontSize: 10,
+    fontWeight: 'bold',
+    color: '#374151',
+    textTransform: 'uppercase'
+  },
+  cellText: { 
+    fontSize: 9,
+    color: '#1f2937'
+  },
+  cellSubText: {
+    fontSize: 8,
+    color: '#6b7280',
+    marginTop: 2
+  },
+  footer: {
+    position: "absolute",
+    bottom: 30,
+    left: 0,
+    right: 0,
+    textAlign: "center",
+    fontSize: 8,
+    color: '#9ca3af',
+    borderTop: '1px solid #eee',
+    paddingTop: 10
+  }
 });
 
-export const UserReport = ({ users, generatedAt }) => (
-  <Document>
-    <Page size="A4" style={styles.page}>
-      <View style={styles.header}>
-        <Text style={styles.title}>User Management Report</Text>
-        <Text style={styles.subtitle}>Total Users: {users.length} | Generated: {generatedAt}</Text>
-      </View>
-      <View style={styles.table}>
-        <View style={[styles.tableRow, styles.tableHeader]}>
-          <View style={[styles.tableCol, styles.colName]}><Text style={styles.tableCell}>User</Text></View>
-          <View style={[styles.tableCol, styles.colJoined]}><Text style={styles.tableCell}>Joined</Text></View>
-          <View style={[styles.tableCol, styles.colStats]}><Text style={styles.tableCell}>Activity</Text></View>
-          <View style={[styles.tableCol, styles.colBalance]}><Text style={styles.tableCell}>Balance</Text></View>
+// Format Currency
+const formatCurrency = (amount) => {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    minimumFractionDigits: 2
+  }).format(amount);
+};
+
+// Format Date
+const formatDate = (dateInput) => {
+  if (!dateInput) return "-";
+  const date = new Date(dateInput);
+  if (isNaN(date.getTime())) return "Invalid";
+  return date.toLocaleDateString('en-GB');
+};
+
+export const UserReport = ({ users, generatedAt, adminDetails }) => {
+    
+  const adminName = adminDetails?.name || "Prajyot Havale";
+  const adminEmail = adminDetails?.email || "havaleprajyot09@gmail.com";
+
+  return (
+    <Document>
+      <Page size="A4" style={styles.page}>
+        
+        {/* Header Section */}
+        <View style={styles.header}>
+          <Text style={styles.platformTitle}>FINORGENIZE</Text>
+          <Text style={styles.title}>User Management Report</Text>
+          
+          <Text style={styles.adminInfo}>
+             Generated by: {adminName} ({adminEmail})
+          </Text>
+          
+          <Text style={styles.subtitle}>
+             Date: {generatedAt || new Date().toLocaleDateString('en-GB')} | Total Users: {users?.length || 0}
+          </Text>
         </View>
-        {users.map((user, i) => (
-          <View key={i} style={styles.tableRow}>
-            <View style={[styles.tableCol, styles.colName]}>
-              <Text style={styles.tableCell}>{user.name}</Text>
-              <Text style={[styles.tableCell, {fontSize: 8, color: '#666'}]}>{user.email}</Text>
-            </View>
-            <View style={[styles.tableCol, styles.colJoined]}><Text style={styles.tableCell}>{new Date(user.createdAt).toLocaleDateString()}</Text></View>
-            <View style={[styles.tableCol, styles.colStats]}>
-              <Text style={styles.tableCell}>{user._count.accounts} Accts / {user._count.transactions} Txns</Text>
-            </View>
-            <View style={[styles.tableCol, styles.colBalance]}><Text style={styles.tableCell}>${user.balance.toFixed(2)}</Text></View>
+
+        {/* Users Table */}
+        <View style={styles.table}>
+          <View style={[styles.tableRow, styles.tableHeader]}>
+            <View style={styles.colName}><Text style={styles.headerText}>User Details</Text></View>
+            <View style={styles.colJoined}><Text style={[styles.headerText, {textAlign: 'center'}]}>Joined</Text></View>
+            <View style={styles.colStats}><Text style={[styles.headerText, {textAlign: 'center'}]}>Activity</Text></View>
+            <View style={styles.colBalance}><Text style={[styles.headerText, {textAlign: 'right', paddingRight: 4}]}>Total Balance</Text></View>
           </View>
-        ))}
-      </View>
-    </Page>
-  </Document>
-);
+          
+          {(users || []).map((user, i) => (
+            <View key={i} style={[styles.tableRow, (i % 2 !== 0) ? styles.tableRowEven : {}]}>
+              <View style={styles.colName}>
+                <Text style={[styles.cellText, { fontWeight: 'bold' }]}>{user.name || "Unknown"}</Text>
+                <Text style={styles.cellSubText}>{user.email}</Text>
+              </View>
+              <View style={styles.colJoined}>
+                <Text style={[styles.cellText, { textAlign: 'center' }]}>{formatDate(user.createdAt)}</Text>
+              </View>
+              <View style={styles.colStats}>
+                <Text style={[styles.cellText, { textAlign: 'center' }]}>{user._count?.accounts || 0} Accts / {user._count?.transactions || 0} Txns</Text>
+              </View>
+              
+              {/* Balance Column Fixed */}
+              <View style={styles.colBalance}>
+                <Text style={[
+                    styles.cellText, 
+                    { 
+                        textAlign: 'right', 
+                        fontWeight: 'bold', 
+                        color: '#119c0dff',
+                        paddingRight: 4,  
+                        width: '100%'    
+                    }
+                ]}>
+                  {formatCurrency(user.balance || 0)}
+                </Text>
+              </View>
+            </View>
+          ))}
+          
+           {(!users || users.length === 0) && (
+            <View style={[styles.tableRow, { justifyContent: 'center', padding: 10 }]}>
+                <Text style={{ fontSize: 10, color: '#666' }}>No users found.</Text>
+            </View>
+          )}
+        </View>
+
+        {/* Footer */}
+        <Text style={styles.footer} render={({ pageNumber, totalPages }) => (
+          `FinOrganize Confidential | Page ${pageNumber} of ${totalPages}`
+        )} fixed />
+
+      </Page>
+    </Document>
+  );
+};
+
+export default UserReport;

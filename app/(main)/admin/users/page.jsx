@@ -89,7 +89,7 @@ export default async function UserManagementPage() {
                         </div>
                       </TableCell>
                       <TableCell className="text-right font-mono font-medium">
-                        ${user.balance.toFixed(2)}
+                        ₹{user.balance.toFixed(2)}
                       </TableCell>
                       <TableCell className="text-right">
                         <UserActions userId={user.id} />

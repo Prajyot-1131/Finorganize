@@ -1,114 +1,285 @@
-import React from "react";
+ import React from "react";
 import { Page, Text, View, Document, StyleSheet } from "@react-pdf/renderer";
 
+// Define styles for the PDF
 const styles = StyleSheet.create({
-  page: { padding: 30, fontFamily: "Helvetica" },
-  header: { marginBottom: 20, textAlign: 'center' },
-  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 10 },
-  subtitle: { fontSize: 12, color: '#666', marginBottom: 5 },
-  section: { marginBottom: 15 },
-  sectionTitle: { fontSize: 16, fontWeight: 'bold', marginBottom: 10, borderBottom: '1px solid #eee', paddingBottom: 5 },
-  statGrid: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 20 },
-  statBox: { width: '23%', padding: 10, border: '1px solid #eee', borderRadius: 5 },
-  statLabel: { fontSize: 10, color: '#666' },
-  statValue: { fontSize: 14, fontWeight: 'bold', marginTop: 5 },
-  table: { display: "table", width: "auto", borderStyle: "solid", borderWidth: 1, borderColor: "#eee" },
-  tableRow: { margin: "auto", flexDirection: "row" },
-  tableHeader: { backgroundColor: "#f4f4f4", fontWeight: 'bold' },
-  tableCol: { borderStyle: "solid", borderWidth: 1, borderColor: "#eee", padding: 5 },
-  tableCell: { margin: "auto", marginTop: 5, fontSize: 10 },
-  colUser: { width: "25%" },
-  colAmount: { width: "15%" },
-  colType: { width: "15%" },
-  colAccount: { width: "20%" },
-  colDate: { width: "25%" },
+  page: { 
+    padding: 30, 
+    fontFamily: "Helvetica",
+    fontSize: 11,
+    color: "#333",
+    backgroundColor: '#fff'
+  },
+  header: { 
+    marginBottom: 20, 
+    textAlign: 'center',
+    borderBottom: '2px solid #2563eb', // Blue border
+    paddingBottom: 10
+  },
+  platformTitle: {
+    fontSize: 28,
+    fontWeight: 'bold',
+    color: '#111827',
+    marginBottom: 4,
+    textTransform: 'uppercase',
+    letterSpacing: 1
+  },
+  title: { 
+    fontSize: 16, 
+    fontWeight: 'bold', 
+    color: '#4b5563',
+    marginBottom: 5 
+  },
+  adminInfo: { 
+    fontSize: 10, 
+    color: '#6b7280', 
+    marginTop: 4 
+  },
+  subtitle: { 
+    fontSize: 9, 
+    color: '#9ca3af',
+    marginTop: 2
+  },
+  section: { 
+    marginBottom: 20 
+  },
+  sectionTitle: { 
+    fontSize: 14, 
+    fontWeight: 'bold', 
+    marginBottom: 10, 
+    backgroundColor: '#f3f4f6',
+    padding: 8,
+    borderRadius: 4,
+    color: '#374151'
+  },
+  // Stats Grid Layout
+  statGrid: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    marginBottom: 10 
+  },
+  statBox: { 
+    width: '23%', 
+    padding: 10, 
+    border: '1px solid #e5e7eb', 
+    borderRadius: 4,
+    textAlign: 'center',
+    backgroundColor: '#fafafa'
+  },
+  statLabel: { 
+    fontSize: 9, 
+    color: '#6b7280',
+    marginBottom: 4,
+    textTransform: 'uppercase'
+  },
+  statValueBlue: { fontSize: 12, fontWeight: 'bold', color: '#2563eb' },
+  statValueGreen: { fontSize: 12, fontWeight: 'bold', color: '#059669' },
+  statValuePurple: { fontSize: 12, fontWeight: 'bold', color: '#7c3aed' },
+  statValueOrange: { fontSize: 12, fontWeight: 'bold', color: '#ea580c' },
+
+  // --- NEW SIMPLE STYLES (No Bars) ---
+  accountContainer: {
+    flexDirection: 'row',
+    marginTop: 5,
+    gap: 20 // Space between items
+  },
+  accountSimpleBox: {
+    width: '45%', // Half width
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    padding: 12,
+    border: '1px solid #e5e7eb',
+    borderRadius: 6,
+    backgroundColor: '#fff'
+  },
+  accountName: {
+    fontSize: 11,
+    color: '#374151',
+    fontWeight: 'bold'
+  },
+  accountCountBadge: {
+    fontSize: 12,
+    fontWeight: 'bold',
+    color: '#111827',
+    backgroundColor: '#f3f4f6',
+    padding: 5,
+    borderRadius: 4,
+    minWidth: 35,
+    textAlign: 'center'
+  },
+  // -----------------------------------
+
+  // Table Styles
+  table: { 
+    display: "table", 
+    width: "auto", 
+    borderStyle: "solid", 
+    borderWidth: 1, 
+    borderColor: "#e5e7eb",
+    marginTop: 10,
+    borderRadius: 4
+  },
+  tableRow: { 
+    margin: "auto", 
+    flexDirection: "row",
+    borderBottomWidth: 1,
+    borderBottomColor: '#f3f4f6',
+    minHeight: 25,
+    alignItems: 'center'
+  },
+  tableHeader: { 
+    backgroundColor: "#f9fafb", 
+    fontWeight: 'bold',
+    borderBottomWidth: 1,
+    borderBottomColor: '#e5e7eb',
+    height: 30
+  },
+  tableCol: { 
+    padding: 5, 
+    justifyContent: 'center'
+  },
+  tableCell: { 
+    fontSize: 9,
+    color: '#374151'
+  },
+  // Column Widths
+  colUser: { width: "25%", borderRightWidth: 1, borderColor: '#eee' },
+  colAmount: { width: "20%", borderRightWidth: 1, borderColor: '#eee' },
+  colType: { width: "15%", borderRightWidth: 1, borderColor: '#eee' },
+  colAccount: { width: "20%", borderRightWidth: 1, borderColor: '#eee' },
+  colDate: { width: "20%" },
+  
+  footer: {
+    position: "absolute",
+    bottom: 30,
+    left: 0,
+    right: 0,
+    textAlign: "center",
+    fontSize: 8,
+    color: "#9ca3af",
+    borderTop: '1px solid #eee',
+    paddingTop: 10
+  }
 });
 
-// --- Helper to safely format dates for PDF ---
+const formatCurrency = (amount) => {
+  return new Intl.NumberFormat('en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    minimumFractionDigits: 0
+  }).format(amount);
+};
+
 const formatDate = (dateInput) => {
   if (!dateInput) return "N/A";
   const date = new Date(dateInput);
   if (isNaN(date.getTime())) return "Invalid Date";
-  return date.toLocaleDateString();
+  return date.toLocaleDateString('en-GB');
 };
 
-export const DashboardReport = ({ stats, suspiciousTransactions, generatedAt }) => (
-  <Document>
-    <Page size="A4" style={styles.page}>
-      <View style={styles.header}>
-        <Text style={styles.title}>Admin Dashboard Report</Text>
-        <Text style={styles.subtitle}>Generated: {generatedAt || "N/A"}</Text>
-      </View>
+export const DashboardReport = ({ stats, suspiciousTransactions, generatedAt, adminDetails }) => {
+  
+  // --- UPDATED DATA: Only Savings & Current ---
+  const accountDistribution = [
+    { type: "Savings Account", count: 120 }, 
+    { type: "Current Account", count: 45 },  
+  ];
 
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Platform Overview</Text>
-        <View style={styles.statGrid}>
-          <View style={styles.statBox}>
-            <Text style={styles.statLabel}>Total Users</Text>
-            <Text style={styles.statValue}>{stats?.totalUsers || 0}</Text>
-          </View>
-          <View style={styles.statBox}>
-            <Text style={styles.statLabel}>Total Transactions</Text>
-            <Text style={styles.statValue}>{stats?.totalTransactions || 0}</Text>
-          </View>
-          <View style={styles.statBox}>
-            <Text style={styles.statLabel}>Total Volume</Text>
-            <Text style={styles.statValue}>
-               ₹{(stats?.totalVolume || 0).toLocaleString()}
-            </Text>
-          </View>
-          <View style={styles.statBox}>
-            <Text style={styles.statLabel}>Active Accounts</Text>
-            <Text style={styles.statValue}>{stats?.totalAccounts || 0}</Text>
-          </View>
-        </View>
-      </View>
-
-      <View style={styles.section}>
-        <Text style={styles.sectionTitle}>Suspicious Activity (High Value)</Text>
-        <View style={styles.table}>
-          {/* Table Header */}
-          <View style={[styles.tableRow, styles.tableHeader]}>
-            <View style={[styles.tableCol, styles.colUser]}><Text style={styles.tableCell}>User</Text></View>
-            <View style={[styles.tableCol, styles.colAmount]}><Text style={styles.tableCell}>Amount</Text></View>
-            <View style={[styles.tableCol, styles.colType]}><Text style={styles.tableCell}>Type</Text></View>
-            <View style={[styles.tableCol, styles.colAccount]}><Text style={styles.tableCell}>Account</Text></View>
-            <View style={[styles.tableCol, styles.colDate]}><Text style={styles.tableCell}>Date</Text></View>
-          </View>
+  return (
+    <Document>
+      <Page size="A4" style={styles.page}>
+        
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.platformTitle}>FINORGENIZE</Text>
+          <Text style={styles.title}>Admin Dashboard Report</Text>
           
-          {/* Table Rows */}
-          {(suspiciousTransactions || []).map((tx, i) => (
-            <View key={i} style={styles.tableRow}>
-              <View style={[styles.tableCol, styles.colUser]}>
-                <Text style={styles.tableCell}>{tx.user?.name || "Unknown"}</Text>
-                <Text style={[styles.tableCell, {fontSize: 8, color: '#666'}]}>{tx.user?.email || "No Email"}</Text>
-              </View>
-              <View style={[styles.tableCol, styles.colAmount]}>
-                <Text style={styles.tableCell}>${(tx.amount || 0).toLocaleString()}</Text>
-              </View>
-              <View style={[styles.tableCol, styles.colType]}>
-                <Text style={styles.tableCell}>{tx.type || "N/A"}</Text>
-              </View>
-              <View style={[styles.tableCol, styles.colAccount]}>
-                <Text style={styles.tableCell}>{tx.account?.name || "N/A"}</Text>
-              </View>
-              <View style={[styles.tableCol, styles.colDate]}>
-                {/* FIX: Use safe date formatter */}
-                <Text style={styles.tableCell}>{formatDate(tx.date)}</Text>
-              </View>
-            </View>
-          ))}
-
-          {/* Empty State */}
-          {(!suspiciousTransactions || suspiciousTransactions.length === 0) && (
-             <View style={[styles.tableRow]}>
-                 <View style={[styles.tableCol, {width: "100%"}]}>
-                     <Text style={[styles.tableCell, {textAlign: 'center'}]}>No suspicious transactions found.</Text>
-                 </View>
-             </View>
-          )}
+          <Text style={styles.adminInfo}>
+             Generated by: {adminDetails?.name || "Admin"} ({adminDetails?.email || ""})
+          </Text>
+          <Text style={styles.subtitle}>Date: {generatedAt || new Date().toLocaleDateString('en-GB')}</Text>
         </View>
-      </View>
-    </Page>
-  </Document>
-);
+
+        {/* Section 1: Overview Stats */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Platform Overview</Text>
+          <View style={styles.statGrid}>
+            <View style={styles.statBox}>
+              <Text style={styles.statLabel}>Total Users</Text>
+              <Text style={styles.statValueBlue}>{stats?.totalUsers || 0}</Text>
+            </View>
+            <View style={styles.statBox}>
+              <Text style={styles.statLabel}>Transactions</Text>
+              <Text style={styles.statValueGreen}>{stats?.totalTransactions || 0}</Text>
+            </View>
+            <View style={styles.statBox}>
+              <Text style={styles.statLabel}>Volume</Text>
+              <Text style={styles.statValuePurple}>
+                {formatCurrency(stats?.totalVolume || 0)}
+              </Text>
+            </View>
+            <View style={styles.statBox}>
+              <Text style={styles.statLabel}>Active Accts</Text>
+              <Text style={styles.statValueOrange}>{stats?.totalAccounts || 0}</Text>
+            </View>
+          </View>
+        </View>
+
+       
+
+        {/* Section 3: Suspicious Activity Table */}
+        <View style={styles.section}>
+          <Text style={styles.sectionTitle}>Suspicious Activity (High Value {'>'} ₹5,000)</Text>
+          
+          <View style={styles.table}>
+            <View style={[styles.tableRow, styles.tableHeader]}>
+              <View style={styles.colUser}><Text style={[styles.tableCell, {fontWeight:'bold'}]}>User</Text></View>
+              <View style={styles.colAmount}><Text style={[styles.tableCell, {fontWeight:'bold'}]}>Amount</Text></View>
+              <View style={styles.colType}><Text style={[styles.tableCell, {fontWeight:'bold'}]}>Type</Text></View>
+              <View style={styles.colAccount}><Text style={[styles.tableCell, {fontWeight:'bold'}]}>Account</Text></View>
+              <View style={styles.colDate}><Text style={[styles.tableCell, {fontWeight:'bold'}]}>Date</Text></View>
+            </View>
+            
+            {(suspiciousTransactions || []).map((tx, i) => (
+              <View key={i} style={[styles.tableRow, (i % 2 !== 0) ? {backgroundColor: "#f9fafb"} : {}]}>
+                <View style={styles.colUser}>
+                  <Text style={styles.tableCell}>{tx.user?.name || "Unknown"}</Text>
+                  <Text style={{ fontSize: 8, color: '#888' }}>{tx.user?.email}</Text>
+                </View>
+                <View style={styles.colAmount}>
+                  <Text style={[styles.tableCell, { color: '#059669', fontWeight: 'bold' }]}>
+                      {formatCurrency(tx.amount || 0)}
+                  </Text>
+                </View>
+                <View style={styles.colType}>
+                  <Text style={styles.tableCell}>{tx.type || "-"}</Text>
+                </View>
+                <View style={styles.colAccount}>
+                  <Text style={styles.tableCell}>{tx.account?.name || "-"}</Text>
+                </View>
+                <View style={styles.colDate}>
+                  <Text style={styles.tableCell}>{formatDate(tx.date)}</Text>
+                </View>
+              </View>
+            ))}
+
+            {(!suspiciousTransactions || suspiciousTransactions.length === 0) && (
+                <View style={[styles.tableRow, {padding: 10, justifyContent:'center'}]}>
+                   <Text style={{ fontSize: 10, color: '#666' }}>No suspicious transactions found.</Text>
+                </View>
+            )}
+          </View>
+        </View>
+
+        {/* Footer */}
+        <Text style={styles.footer} render={({ pageNumber, totalPages }) => (
+          `Confidential Report | Page ${pageNumber} of ${totalPages}`
+        )} fixed />
+
+      </Page>
+    </Document>
+  );
+};
+
+export default DashboardReport;

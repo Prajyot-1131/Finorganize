@@ -83,7 +83,7 @@ export default async function AdminDashboard() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              ${data.totalVolume?.toLocaleString() || 0}
+              ₹{data.totalVolume?.toLocaleString() || 0}
             </div>
           </CardContent>
         </Card>
@@ -162,7 +162,7 @@ export default async function AdminDashboard() {
         <div className="flex items-center justify-between">
           <h2 className="text-xl font-semibold flex items-center gap-2">
             <AlertTriangle className="h-5 w-5 text-red-500" />
-            High Value Transactions ({">"} $5,000)
+            High Value Transactions ({">"} ₹5,000)
           </h2>
         </div>
         
@@ -193,7 +193,7 @@ export default async function AdminDashboard() {
                       <div className="text-xs text-muted-foreground">{tx.user.email}</div>
                     </TableCell>
                     <TableCell className="font-bold text-red-600">
-                      ${tx.amount.toLocaleString()}
+                      ₹{tx.amount.toLocaleString()}
                     </TableCell>
                     <TableCell>
                       <Badge 
